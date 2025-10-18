@@ -1,0 +1,17 @@
+imports:
+  - path: template.jinja
+
+resources:
+  - name: aros-api-vm
+    type: template.jinja
+    properties:
+      region: us-east1
+      zone: us-east1-b
+      vmName: aros-vm
+      staticIpName: aros-vm-ip
+      firewallRuleName: allow-8080
+      targetTag: api
+      network: default
+      subnet: default
+      port: 8080
+      sourceRange: 0.0.0.0/0

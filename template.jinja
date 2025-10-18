@@ -1,0 +1,48 @@
+resources:
+  # IP estática
+  - name: {{ properties["staticIpName"] }}
+    type: compute.v1.address
+    properties:
+      region: {{ properties["region"] }}
+
+  # Firewall
+  - name: {{ properties["firewallRuleName"] }}
+    type: compute.v1.firewall
+    properties:
+      network: global/networks/{{ properties["network"] }}
+      sourceRanges: ["{{ properties["sourceRange"] }}"]
+      allowed:
+        - IPProtocol: tcp
+          ports: ["{{ properties["port"] }}"]
+      targetTags: ["{{ properties["targetTag"] }}"]
+
+  # VM
+  - name: {{ properties["vmName"] }}
+    type: compute.v1.instance
+    properties:
+      zone: {{ properties["zone"] }}
+      machineType: zones/{{ properties["zone"] }}/machineTypes/e2-medium
+      tags:
+        items: ["{{ properties["targetTag"] }}"]
+      disks:
+        - deviceName: boot
+          type: PERSISTENT
+          boot: true
+          autoDelete: true
+          initializeParams:
+            sourceImage: projects/debian-cloud/global/images/family/debian-12
+            diskSizeGb: 20
+      networkInterfaces:
+        - network: global/networks/{{ properties["network"] }}
+          accessConfigs:
+            - name: External NAT
+              type: ONE_TO_ONE_NAT
+              natIP: $(ref.{{ properties["staticIpName"] }}.address)
+      metadata:
+        items:
+          - key: startup-script
+            value: |
+              #!/bin/bash
+              echo "Expanding root filesystem..."
+              growpart /dev/sda 1
+              resize2fs /dev/sda1

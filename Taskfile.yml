@@ -1,0 +1,59 @@
+version: "3"
+
+tasks:
+  # -----------------------
+  # Infra tasks
+  # -----------------------
+  deploy-infra:
+    desc: "Deploy infrastructure using Google Deployment Manager"
+    cmds:
+      - bash infra.sh deploy
+
+  update-infra:
+    desc: "Update existing infrastructure deployment"
+    cmds:
+      - bash infra.sh update
+
+  delete-infra:
+    desc: "Delete all deployed infrastructure"
+    cmds:
+      - bash infra.sh delete
+
+  infra-status:
+    desc: "Show current infrastructure status"
+    cmds:
+      - bash infra.sh status
+
+  # -----------------------
+  # VM tasks (simple commands)
+  # -----------------------
+  start:
+    desc: "Start the VM"
+    cmds:
+      - bash manage-vm.sh start
+
+  stop:
+    desc: "Stop the VM"
+    cmds:
+      - bash manage-vm.sh stop
+
+  delete:
+    desc: "Stop and delete the VM"
+    cmds:
+      - bash manage-vm.sh delete
+
+  status:
+    desc: "Show VM status"
+    cmds:
+      - bash manage-vm.sh status
+
+  ssh:
+    desc: "Connect to the VM via SSH"
+    cmds:
+      - bash manage-vm.sh ssh
+
+  ip:
+    desc: "Show VM external IP"
+    cmds:
+      - bash manage-vm.sh ip
+
